@@ -1,0 +1,11 @@
+{
+  "schema": "g3-isolation-recovery-event-recheck-v1",
+  "event": "isolation-recovery-event-D",
+  "recheck_at": "2027-01-01T21:37:39+0800",
+  "read_only": true,
+  "recovery_script_rerun": false,
+  "finding": "original verify.txt ten_items=0 was a verify-script awk bug (IPv6 section stop-pattern); post.txt shows only fe80::/64 IPv6 routes; live state: rp_filter 0/0, rule100 ok, table100 ok, main no default, connectivity 4/4, nstat 57->57, proxy 1442 listening 127.0.0.1:18080",
+  "recheck_items_pass": 10,
+  "recheck_items_total": 10,
+  "original_record": "isolation-recovery-event-D.json (ten_items_pass=false as recorded at execution time, kept unchanged)"
+}
