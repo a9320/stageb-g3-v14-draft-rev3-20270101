@@ -1,0 +1,251 @@
+# GPT建议138 · G3 v1.4 草案复核裁定（NEEDS SMALL REVISION：P0-1 代理日志增量 / P0-2 资源快照失败 fail-closed / P1-1 cache_hits_recorded 入成功门 / P1-2 RUN 执行证据入成功门 / P1-3 build-context 前置检查 / P1-4 入口描述统一 / P1-5 发行版状态说明纠正）
+（用户提供文件：GPT建议134.docx；内容为 GPT建议138；v1.4 FINAL 冻结暂不批准；S06 未授权；事件 D verify 修复接受；keepalive 记录接受；S12/S13 记录阻塞、后续授权前解决）
+
+我已经读完 v1.4 的说明、任务书关键章节、构建脚本、预检脚本和版本绑定。先给你一个重要的阶段性结论：
+经典构建器路线和任务书主体设计基本成立，但我发现构建脚本的“代理证据门”存在一个实质性缺口。因此目前不能直接批准 v1.4 FINAL 冻结。
+问题不在 P1/P2 探针，而在正式 S06 的脚本能否证明“本次构建”的网络流量确实经过代理。我正在继续核对相关证据门、失败路径和版本绑定，避免只凭 97/97 机械检查就放行。
+GPT建议138 · G3 v1.4 草案复核裁定
+NEEDS SMALL REVISION
+主体设计通过，证据门需要修正，暂不进入 FINAL 冻结。
+我检查了 GitHub 上的任务书、构建脚本、Driver、Precheck、版本绑定、机械检查报告、事件 D 解析器及测试输出。
+仓库：stageb-g3-v14-draft-20270101
+先说总体判断：ZCode 这次确实完成了 GPT建议137 要求的一次完整修订。经典构建器路线、超时预算、BuildKit 依赖清理、缓存分类和失败现场保全，整体方向是对的。但机械检查的 97/97 PASS 没有覆盖几个关键的运行时证据语义。
+一、必须修正的三个问题
+P0-1：代理摘要没有区分历史流量与本次构建流量
+这是最重要的问题。
+在 06-g3_build_v14.sh 的代理摘要逻辑（约第 68–118 行），目前直接读取整个：
+01-network/allowlist-build/proxy.log
+然后统计历史上所有的：
+allowed 决策；
+normal_eof；
+idle_timeout_close；
+relay_error。
+但我没有看到构建前记录日志偏移量、构建后提取新增日志的逻辑。
+这会产生一个真实的假阳性：
+假设正式 S06 没有产生任何代理请求，但此前 P2 探针已经留下了 pypi.org 的 allowed 记录。当前摘要仍可能得到：
+log_exists = true
+lines_read > 0
+parse_errors = 0
+unexpected = []
+status = PASS
+因为当前代码只要求日志存在、非空、可解析且没有超出 allowlist 的连接目标，并没有要求本次构建产生任何 allowed 请求。
+这意味着历史 P2 的成功记录可能替代正式 S06 的网络证据。
+而 §5.2 第 7 项明确要求证明本次构建的 RUN 流量经过代理。
+要求修改：
+构建前记录 proxy.log 的文件身份、大小或字节偏移、最后一条完整记录。
+构建结束后提取本次构建期间追加的日志，形成独立 proxy-delta.jsonl 或等价证据。
+只对本次新增记录做判定，不能让历史 P2 记录满足正式构建证据门。
+至少检查本次 CONNECT 的 decision=allowed、status=200、目标属于 BUILD allowlist。
+记录对应连接结束事件和实际流量信息，不能只统计 CONNECT 被允许。
+还有一个缓存边界需要处理：
+如果网络相关 RUN 全部命中缓存，本次构建可能根本没有访问代理。此时应如实标记 NETWORK_NOT_EXERCISED，不能把历史流量当成当前 PASS。可以结合 BUILD_OK_WITH_CACHE_HITS 表达构建结果，但不得声称本次 S06 已验证网络链路。
+P0-2：Docker 资源快照失败可能被误判为零残留
+06-g3_build_v14.sh 约第 20–67 行：
+timeout 15s docker ps -a --no-trunc > ... || true
+之后 Python 的 ids() 解析逻辑只提取容器 ID。
+问题是：如果 Docker 查询超时或失败，输出文件可能只有错误文本。解析器提取不到任何 ID，就会得到：
+residual_containers = 0
+但这并不代表真的没有残留容器。
+成功证据门随后检查：
+"residual_containers_zero_on_success": resid == 0
+这就有可能把“无法确认容器状态”误认为“容器残留数量为零”。
+要求修改：
+containers-before.txt 和 containers-after.txt 必须保存命令退出码。
+必须验证输出格式、表头和解析结果。
+查询失败、超时、格式异常时，残留状态必须是 UNKNOWN/INCOMPLETE，而不是 0。
+build-evidence-gate.json 必须将这种情况判为 BUILD_EVIDENCE_GATE_FAILED。
+images、df、ss 等必要资源快照也应记录各自的采集状态，不能只留下错误输出却继续声称证据完整。
+这项修复是为了防止正式 S06 在证据不完整时仍被判成功。
+P1-1：缓存证据检查被排除在成功门之外
+在构建脚本约第 285–301 行：
+ok_base = all(v for k, v in checks.items()
+              if k != "cache_hits_recorded")
+这里明确排除了：
+cache_hits_recorded
+但任务书 §5.2 第 9 项又明确要求成功证据门的全部检查通过。
+如果缓存记录无法读取、类型错误或计数为负数，当前实现理论上仍可能继续判定 BUILD_OK。
+要求：
+cache_hits_recorded 必须纳入完整证据门。
+只有整数且大于等于 0 才有效。
+缺失、不可解析、未知值必须 BUILD_EVIDENCE_GATE_FAILED。
+BUILD_OK 只能在缓存命中数被可靠确认且等于 0 时产生。
+这是一处代码逻辑与任务书定义不一致的问题。
+二、建议一并修正的四项
+P1-2：RUN 实际执行证据没有进入成功门
+脚本已经解析：
+Step N/M
+Running in <container-id>
+也记录了 running_in_count。
+但成功证据门只检查：
+steps_seen_ge_1
+没有检查 RUN 执行证据。
+§5.2 第 7 项要求同时提供：
+Step N/M
+Running in
+本次代理日志证据
+建议将 running_in_count 纳入成功证据门，并与缓存命中步骤对应。
+如果所有相关 RUN 都命中缓存，应明确标记未实际执行的步骤，不能把历史缓存层当作本次 RUN 执行证据。
+P1-3：build-context 缺失时的失败记录不完整
+当前 Precheck 5b 检查了 Dockerfile.effective，但没有在前置核验阶段明确检查 /root/g3-r3/build-context/ 是否存在。
+而构建脚本在 Precheck 后才检查 build-context：
+[ -d /root/g3-r3/build-context ] || fail ...
+fail() 会进行资源复核，但不会为这个分支写入完整的结构化：
+BUILD_RESULT=BLOCKED_ENV
+要求：
+将 build-context 存在性检查前移至 Precheck。
+不存在时直接 BLOCKED_ENV。
+所有构建前阻断分支均应生成完整、可识别的结果记录。
+P1-4：任务书与实际脚本的入口描述不完全一致
+Driver 的 S06 映射实际是：
+g3_driver_v14.py
+    └── g3_build_v14.sh
+            └── g3_s06_precheck_v14.sh
+也就是说，Driver 直接调用 build 脚本，由 build 脚本执行 Precheck。
+但 §5.2 的步骤 3、5 写成了 Driver 先执行 Precheck，再调用 build 脚本。
+两者表达的执行顺序相同，但实现入口不同。
+建议统一文字：明确 Driver 调用 build 脚本，build 脚本在任何 Docker build 操作前执行 Precheck。避免后续维护者误以为 Precheck 要执行两次。
+P1-5：发行版状态检查的说明需要纠正
+Precheck 干跑输出中有一句：
+共享网络命名空间不受其他发行版 sysctl 影响。
+这个表述不严谨，容易产生相反理解。
+此前已经观察到其他 WSL 发行版启动会改变共享网络命名空间中的 rp_filter，而停止发行版也不意味着此前的 sysctl 修改自动恢复。
+建议改成：
+Ubuntu-24.04、docker-desktop 均为 Stopped，是降低并发干扰风险的必要条件。
+发行版停止不代表共享网络参数已恢复。
+核验 4 的实时隔离参数才是实际准入依据。
+S06 执行期间如果其他发行版启动，必须停止并重新核验，不得继续构建。
+此外，当前核验 4b 是启动前快照，不是 S06 全程监控。建议明确这一限制，避免把一次检查描述成持续保证。
+三、其余重点审查结果
+审查项
+裁定
+说明
+经典构建器命令
+PASS
+DOCKER_BUILDKIT=0 docker build --network=host 与 P1/P2 实测一致
+构建超时预算
+PASS
+10740s + TERM/KILL 45s，scope 10800s
+Dockerfile 经典语法
+PASS
+当前 Dockerfile.effective 未发现列出的 BuildKit 专有语法
+BuildKit 依赖清理
+PASS
+S06 新脚本不再依赖 buildx entitlement
+镜像 ID 交叉核验
+PASS
+Successfully built 与 inspect ID 前缀比对
+失败/超时现场保全
+PASS
+部分镜像与中间容器只记录、不擅自删除
+缓存语义
+PASS
+Using cache 与 BuildKit Build cache 已区分
+事件 D 解析器
+PASS
+有界解析，异常 fail-closed
+版本绑定
+PASS
+主要文件之间的 SHA 声明一致
+下游 S12/S13
+有明确待办
+已识别路径不一致，不能执行后续步骤
+四、§3.10 下游衔接：现在不修改 S12/S13
+我的裁定是：保留 v1.4 的 S06 局部范围，S12/S13 实际修订随未来 S07–S13 授权一并完成。
+目前已经明确：
+组件
+当前问题
+后续要求
+g3_engine_stop.sh
+BUILT_ID_FILE 指向 03-image/build/built-image-id.txt
+改为与 v1.4 实际输出一致
+g3_make_report.py
+读取旧 build-result.txt
+改读 03-image/build-v14/build-result.txt
+g3_make_report.py
+读取旧 proxy-hosts.json
+适配 proxy-summary.json
+现在不应修改这些脚本，因为 S12/S13 尚未授权。
+但我建议把 §3.10.5 作为明确的下游阻塞项保留。未来 S07–S13 授权前，必须完成接口字段、文件路径、镜像 ID 和报告读取逻辑的联合审查。
+不需要为了 v1.4 再开一轮 S12/S13 文档大修。 目前的待办记录已经足够清楚。
+五、事件 D verify 修复
+接受
+这部分我认可。
+我检查了：
+g3_isolation_verify_lib.sh
+修订后的 wsl_isolation_recovery_eventD.sh
+测试脚本
+WSL 测试输出
+8 个测试覆盖了正常解析、缺失分隔符、顺序异常、意外终止符、缺失头、重复头以及真实事件 D 快照。
+8/8 PASS
+特别是原始记录处理方式正确：
+证据
+状态
+原始 isolation-recovery-event-D.json
+ten_items_pass=false，原样保留
+原始 SHA
+5c0e9818…e454d
+独立只读 recheck
+10/10 PASS
+恢复脚本是否重新执行
+否
+事件 D 授权
+已消耗
+这符合 GPT建议137 §2。
+原始失败记录和后续独立复核记录并存，比直接修改原始 JSON 更可靠。无需再为此修改 v1.4。
+六、keepalive 观察
+接受记录方式，保留时间域疑点
+我认可 v1.4 没有擅自修改 v1.3 已冻结的计算公式。
+目前的证据是：
+PID 4476、cmdline、starttime ticks、PPID、唯一实例检查均通过。
+21:51:21 干跑记录 remain_s=12590。
+21:54:02 干跑记录 remain_s=12429。
+ps ELAPSED 与 /proc/uptime 计算的进程 elapsed 基本一致。
+但记录的启动墙钟时间 18:10:33，与 WSL 根据 uptime 推算的 19:21:11 不一致。
+我的判断：
+保留 v1.3 的 uptime/starttime 公式，不在 v1.4 擅自修改。
+将墙钟时间不一致明确标为未解释的时钟域差异。
+不能将记录中的 00:10:33 到期时间单独当作剩余有效时间的证明。
+真正执行 S06 时，以当时新鲜的身份核验和剩余时间计算为准。
+如果剩余时间小于 10920 秒，必须 BLOCKED_ENV。
+如果需要建立新 keepalive，必须另行单独授权。 不能续期、重启或偷偷另起第二个 PID 4476 实例。
+七、最终修订清单
+ZCode 不需要重做 v1.4，也不需要再开一个大版本。只需要针对以下事项做一次小修：
+必须修正
+P0-1：代理日志按本次构建增量统计，禁止历史流量满足证据门。
+P0-2：Docker 资源快照失败时 fail-closed，禁止把 UNKNOWN 当作零残留。
+P1-1：cache_hits_recorded 纳入成功证据门。
+建议同步修正
+P1-2：RUN 实际执行证据纳入成功门。
+P1-3：build-context 前置检查及 BLOCKED_ENV 结果记录。
+P1-4：统一 Driver、Precheck、build 脚本的入口描述。
+P1-5：纠正 WSL 共享网络命名空间说明，明确核验 4b 是快照而非持续监控。
+修订后重新生成：
+v1.4 任务书；
+g3_build_v14.sh；
+必要时 g3_s06_precheck_v14.sh；
+v14-script-sha256.txt；
+v14-version-binding.json；
+授权草案；
+机械检查报告；
+SHA 链和 manifest。
+八、最终状态
+项目
+当前裁定
+v1.4 经典构建器技术路线
+通过
+任务书整体架构
+基本通过
+事件 D verify 修复
+接受
+keepalive 记录
+接受，运行时重新核验
+S12/S13 衔接
+记录阻塞，后续授权前解决
+v1.4 FINAL 冻结
+暂不批准
+S06 执行授权
+未授权
+最重要的结论：现在不需要重新讨论经典构建器是否可行，也不需要推翻 v1.4 的架构。只需要把正式构建的证据门做扎实。
+尤其是代理日志增量问题。这次 P2 已经证明经典构建器能够通过代理访问 PyPI，但正式 S06 必须证明的是正式构建自己的行为，不能拿旧探针记录替代。
+修完这几个问题，我就可以重新审查冻结候选。届时如果没有新的实质问题，我会直接批准进入 FINAL 回填与冻结，不再无故增加修订轮次。
+v1.3 FINAL 继续只读，v1.4 仍未冻结，S06 继续停止。
