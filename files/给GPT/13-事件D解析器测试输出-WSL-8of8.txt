@@ -1,0 +1,10 @@
+PASS  A normal-end: rc=0, exactly 2 fe80::/64 lines, no proxy/engine/nstat/rp_filter lines
+PASS  B missing-terminator (EOF): rc=2 FAIL_CLOSED:missing_terminator, no section data printed
+PASS  C order-anomaly (IPv6 before table 100): rc=2 FAIL_CLOSED:unexpected_order, no section data printed
+PASS  D unexpected-terminator (docker engine header where proxy separator expected): rc=2 FAIL_CLOSED:unexpected_terminator
+PASS  E regression (rp_filter before IPv6 header, original bug layout): rc=0, IPv6 section only
+PASS  F missing-header: rc=2 FAIL_CLOSED:missing_header
+PASS  G duplicate-header: rc=2 FAIL_CLOSED:duplicate_header
+PASS  H real event-D post.txt: rc=0, exactly 2 lines both fe80::/64 (consistent with verify-recheck 10/10)
+----
+TESTS_PASS=8 TESTS_FAIL=0 TOTAL=8
