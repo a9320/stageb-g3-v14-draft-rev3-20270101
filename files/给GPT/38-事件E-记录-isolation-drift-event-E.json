@@ -1,0 +1,31 @@
+{
+  "schema": "g3-isolation-drift-event-v1",
+  "event": "isolation-drift-event-E",
+  "run_id": "g3-r3-20270101",
+  "observed_at": "2027-01-01T22:28:26+08:00",
+  "observed_by": "v1.4 precheck sandbox dry-run #4 (read-only; OUT=/tmp)",
+  "finding": "rp_filter all=2 eth0=0 (expected 0/0) -> 核验4 FAIL; 核验4b WSL_LIST_UNAVAILABLE (in-distro wsl.exe unavailable); keepalive 4476 remain=10357 < 10920 -> FAIL",
+  "drift_window": "after dry-run #3 (21:53:59, rp_filter 0/0, 核验4 PASS) and before dry-run #4 (22:28:26)",
+  "ubuntu_vhdx_mtime": "2027-01-01 21:56:11.402200000 +0800 (D:/WSL/Ubuntu-24.04/ext4.vhdx) — read-only stat; indicates Ubuntu-24.04 was started at ~21:56:11; who/what started it is UNKNOWN by evidence",
+  "distro_states_at_222911": "Ubuntu-24.04 Stopped; docker-desktop Stopped; bench-pilot-disposable Running (Windows-side wsl.exe -l -v)",
+  "other_isolation_items_at_222911": {
+    "rule100": 1,
+    "table100_default": 1,
+    "main_default": 0,
+    "ipv6": "fe80::/64 only",
+    "proxy_listen_18080": 1,
+    "dockerd": 1000
+  },
+  "zcode_wsl_invocations_since_eventD": [
+    "event D parser tests (wsl -d bench-pilot-disposable, 21:44)",
+    "precheck v14 dry-run #1 (21:51:16)",
+    "#2 (21:52:32)",
+    "#3 (21:53:59)",
+    "#4 (22:28:26)",
+    "read-only state capture (22:28:43, 22:29:11)"
+  ],
+  "recovery_applied": false,
+  "recovery_authorization": "NOT AVAILABLE — 六-A (18:09:46), event C (20:30:51), event D (21:37:10) one-time authorizations all consumed; re-running recovery requires a NEW separate authorization (GPT建议131 R4-03 / GPT137)",
+  "consequence": "any S06 v1.4 precheck now returns BLOCKED_ENV (核验4 rp_filter + keepalive remaining < 10920 s); S06 stays STOPPED",
+  "note": "recorded read-only; no isolation script run; no state changed; v1.3 FINAL / v1.4 draft unaffected"
+}
