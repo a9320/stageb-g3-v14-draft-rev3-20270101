@@ -1,0 +1,346 @@
+sandbox=/tmp/v14-precheck-dryrun-20270101T215359
+-- src sha --
+19b23229bd599f1c2df1598fd345456dcf720ff682501c3bdb96120df1e29a00  /mnt/d/desk-top/NVIDIA DGX Spark黑客松/ic27-tmp/g3-r3-20270101/scripts/g3_s06_precheck_v14.sh
+-- sandbox copy sha (differs only by OUT line) --
+1e217006e270f83833489cd8d578632b7514756ad6e8d812f2e95518711eb3b0  /tmp/v14-precheck-dryrun-20270101T215359/pc.sh
+10c10
+< OUT="$EV/03-image/build-v14-precheck"; mkdir -p "$OUT"
+---
+> OUT="/tmp/v14-precheck-dryrun-20270101T215359/out"; mkdir -p "$OUT"
+-- EV 03-image listing before --
+budget-estimate
+build-attempt1
+build-attempt2
+build-attempt3
+digest
+engine-start
+image-inspect
+probe-legacy-20270101T211838
+probe-legacy-p2-retry-20270101T213753
+pull
+2027-01-01T21:53:59+08:00
+PASS  核验0 新脚本 SHA 与 v14-script-sha256.txt 一致
+PASS  核验0 原脚本 SHA 不变（driver 6fb08a1d… / build d8307cd9…）
+PASS  核验0 v1.3 FINAL 冻结脚本 SHA 不变（driver 9255b9f1… / build 47c1d965… / precheck 7ce82e2f…）
+{"ok": false, "checks": {"state_pid_is_23164": true, "state_filetime": true, "state_status_ok": true, "state_ts_fresh_0_to_10": true, "state_mtime_fresh_0_to_10": true, "windows_identity_file_fresh_le_300s": false, "win_ok_true": false, "win_matches_gate0_record": false}, "age": 3.904}
+FAIL  核验1 预算监控身份或新鲜度无法确认（见 budget-monitor-check.json）
+PASS  核验2 Docker Engine active×3 / ServerVersion 29.10.2 / 无 TCP
+PASS  核验3 BUILD 代理 pid 1442 / starttime 24127 / 脚本 SHA de4e6357… / 精确绑定 127.0.0.1:18080 且无其他 18080 监听 / proxy_start allow 恰 8 主机 / idle 600.0
+PASS  核验4 G1 隔离六项一致（只读：脚本 SHA / rule 100 / main 无默认 / table 100 / IPv6 link-local / rp_filter 00）
+PASS  核验5a 经典构建器可用（DOCKER_BUILDKIT=0 docker build --help rc=0；Usage: docker build [OPTIONS]；--network string = Set the networking mode for the RUN instructions during build（帮助输出换行显示）；--build-arg；server 29.10.2；不使用 buildx/BuildKit、不涉及 entitlement）
+PASS  核验5b 经典构建器只读可用性：Dockerfile.effective 存在且无 BuildKit-only 语法（--mount/--secret/--ssh/RUN --network/heredoc/# syntax 均 0 命中）；pinned base 镜像本地存在且 RepoDigests 含 python@sha256:7daf79…e332（无拉取）
+{"ok": true, "checks": {"networks_identical_id_name_driver_scope": true, "image_ids_equal_baseline": true, "pinned_repo_digest_present": true, "no_containers": true, "no_volumes": true, "target_tag_absent": true, "build_cache_recorded": true, "build_cache_unchanged_or_explained": true}, "cache": [20780000, 20780000]}
+PASS  核验6 daemon 资源身份对账：网络 ID/名/驱动/作用域==S04 基线；镜像 ID==基线且 RepoDigest 含 pinned；无容器/卷；目标 tag 不存在；build cache 基线==当前
+PASS  keepalive v1.3 PID 4476 身份联合核验（cmdline=='g3-r3-keepalive-v13-20270101 21600'/state≠Z/starttime ticks==1121920/PPID==4454 或重挂 1/唯一实例）且剩余 ≥ 10920 s
+PASS  核验4b WSL 发行版约束：Ubuntu-24.04 / docker-desktop 均 Stopped，bench-pilot-disposable Running（共享网络命名空间不受其他发行版 sysctl 影响）
+S06_PRECHECK=BLOCKED_ENV
+PC_RC=1
+2027-01-01T21:54:02+08:00
+=== files ===
+total 80
+drwxr-xr-x 2 root root 4096 Jan  1 21:54 .
+drwxr-xr-x 3 root root 4096 Jan  1 21:53 ..
+-rw-r--r-- 1 root root  611 Jan  1 21:53 budget-monitor-check.json
+-rw-r--r-- 1 root root 4480 Jan  1 21:54 builder-check.txt
+-rw-r--r-- 1 root root 1099 Jan  1 21:54 daemon-df.txt
+-rw-r--r-- 1 root root  382 Jan  1 21:54 daemon-images.txt
+-rw-r--r-- 1 root root  372 Jan  1 21:54 daemon-networks.txt
+-rw-r--r-- 1 root root   71 Jan  1 21:54 daemon-ps.txt
+-rw-r--r-- 1 root root 1138 Jan  1 21:54 daemon-reconcile.json
+-rw-r--r-- 1 root root 1908 Jan  1 21:54 daemon-state-check.txt
+-rw-r--r-- 1 root root   22 Jan  1 21:54 daemon-volumes.txt
+-rw-r--r-- 1 root root 1131 Jan  1 21:53 engine-check.txt
+-rw-r--r-- 1 root root 1443 Jan  1 21:53 isolation-check.txt
+-rw-r--r-- 1 root root 1090 Jan  1 21:54 keepalive-check.txt
+-rw-r--r-- 1 root root  220 Jan  1 21:54 precheck-v14.json
+-rw-r--r-- 1 root root 2009 Jan  1 21:54 precheck-v14.txt
+-rw-r--r-- 1 root root 1101 Jan  1 21:53 proxy-check.txt
+-rw-r--r-- 1 root root 1859 Jan  1 21:53 script-sha256-check.txt
+-rw-r--r-- 1 root root  194 Jan  1 21:54 wsl-distro-states.txt
+=== precheck-v14.txt ===
+== G3 S06 v1.4 precheck (read-only; legacy builder per GPT建议137) ==
+2027-01-01T21:53:59+08:00
+PASS  核验0 新脚本 SHA 与 v14-script-sha256.txt 一致
+PASS  核验0 原脚本 SHA 不变（driver 6fb08a1d… / build d8307cd9…）
+PASS  核验0 v1.3 FINAL 冻结脚本 SHA 不变（driver 9255b9f1… / build 47c1d965… / precheck 7ce82e2f…）
+FAIL  核验1 预算监控身份或新鲜度无法确认（见 budget-monitor-check.json）
+PASS  核验2 Docker Engine active×3 / ServerVersion 29.10.2 / 无 TCP
+PASS  核验3 BUILD 代理 pid 1442 / starttime 24127 / 脚本 SHA de4e6357… / 精确绑定 127.0.0.1:18080 且无其他 18080 监听 / proxy_start allow 恰 8 主机 / idle 600.0
+PASS  核验4 G1 隔离六项一致（只读：脚本 SHA / rule 100 / main 无默认 / table 100 / IPv6 link-local / rp_filter 00）
+PASS  核验5a 经典构建器可用（DOCKER_BUILDKIT=0 docker build --help rc=0；Usage: docker build [OPTIONS]；--network string = Set the networking mode for the RUN instructions during build（帮助输出换行显示）；--build-arg；server 29.10.2；不使用 buildx/BuildKit、不涉及 entitlement）
+PASS  核验5b 经典构建器只读可用性：Dockerfile.effective 存在且无 BuildKit-only 语法（--mount/--secret/--ssh/RUN --network/heredoc/# syntax 均 0 命中）；pinned base 镜像本地存在且 RepoDigests 含 python@sha256:7daf79…e332（无拉取）
+PASS  核验6 daemon 资源身份对账：网络 ID/名/驱动/作用域==S04 基线；镜像 ID==基线且 RepoDigest 含 pinned；无容器/卷；目标 tag 不存在；build cache 基线==当前
+PASS  keepalive v1.3 PID 4476 身份联合核验（cmdline=='g3-r3-keepalive-v13-20270101 21600'/state≠Z/starttime ticks==1121920/PPID==4454 或重挂 1/唯一实例）且剩余 ≥ 10920 s
+PASS  核验4b WSL 发行版约束：Ubuntu-24.04 / docker-desktop 均 Stopped，bench-pilot-disposable Running（共享网络命名空间不受其他发行版 sysctl 影响）
+S06_PRECHECK=BLOCKED_ENV
+=== precheck-v14.json ===
+{
+  "ts": "2027-01-01T21:54:02+0800",
+  "pass_count": 11,
+  "fail_count": 1,
+  "fails": [
+    "核验1 预算监控身份或新鲜度无法确认（见 budget-monitor-check.json）"
+  ],
+  "S06_PRECHECK": "BLOCKED_ENV"
+}
+=== builder-check.txt ===
+== 核验5 legacy builder (DOCKER_BUILDKIT=0 docker build) availability ==
+2027-01-01T21:53:59+08:00
+-- docker client/server version --
+client=29.10.2 server=29.10.2
+-- informational only (NOT used by S06 v1.4): docker buildx version --
+github.com/docker/buildx v0.39.1 334b63fe2bb0f0e89a8fd067704a0d113f57ec25
+-- DOCKER_BUILDKIT=0 docker build --help (legacy builder) --
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            BuildKit is currently disabled; enable it by removing the DOCKER_BUILDKIT=0
+            environment-variable.
+
+Usage:  docker build [OPTIONS] PATH | URL | -
+
+Build an image from a Dockerfile
+
+Aliases:
+  docker image build, docker build, docker builder build
+
+Options:
+      --add-host list          Add a custom host-to-IP mapping ("host:ip")
+      --build-arg list         Set build-time variables
+      --cache-from strings     Images to consider as cache sources
+      --cgroup-parent string   Set the parent cgroup for the "RUN"
+                               instructions during build
+      --compress               Compress the build context using gzip
+      --cpu-period int         Limit the CPU CFS (Completely Fair
+                               Scheduler) period
+      --cpu-quota int          Limit the CPU CFS (Completely Fair
+                               Scheduler) quota
+  -c, --cpu-shares int         CPU shares (relative weight)
+      --cpuset-cpus string     CPUs in which to allow execution (0-3, 0,1)
+      --cpuset-mems string     MEMs in which to allow execution (0-3, 0,1)
+  -f, --file string            Name of the Dockerfile (Default is
+                               "PATH/Dockerfile")
+      --force-rm               Always remove intermediate containers
+      --iidfile string         Write the image ID to the file
+      --isolation string       Container isolation technology
+      --label list             Set metadata for an image
+  -m, --memory bytes           Memory limit
+      --memory-swap bytes      Swap limit equal to memory plus swap: -1
+                               to enable unlimited swap
+      --network string         Set the networking mode for the RUN
+                               instructions during build (default "default")
+      --no-cache               Do not use cache when building the image
+      --platform string        Set platform if server is multi-platform
+                               capable
+      --pull                   Always attempt to pull a newer version of
+                               the image
+  -q, --quiet                  Suppress the build output and print image
+                               ID on success
+      --rm                     Remove intermediate containers after a
+                               successful build (default true)
+      --security-opt strings   Security options
+      --shm-size bytes         Size of "/dev/shm"
+  -t, --tag list               Name and optionally a tag in the
+                               "name:tag" format
+      --target string          Set the target build stage to build.
+      --ulimit ulimit          Ulimit options (default [])
+legacy_help_rc=0
+-- Dockerfile.effective present? --
+-rwxrwxrwx 1 root root 677 Jan  1 15:07 /mnt/d/desk-top/NVIDIA DGX Spark黑客松/ic27-tmp/g3-r3-20270101/04-compose/Dockerfile.effective
+-- BuildKit-only syntax scan in Dockerfile.effective (all counts must be 0) --
+mount_flag_hits=0
+secret_flag_hits=0
+ssh_flag_hits=0
+run_network_hits=0
+heredoc_hits=0
+syntax_directive_hits=0
+-- Dockerfile.effective (read-only) --
+FROM python:3.11-alpine@sha256:7daf79ce858583aa9d034191ef659bb8389b0a6e0782515dd4e91604360de332
+
+# Install packages
+RUN apk add --no-cache --update supervisor
+
+# Upgrade pip
+RUN python -m pip install --upgrade pip
+
+# Install dependencies
+RUN pip install Flask colorama
+
+# Setup app
+RUN mkdir -p /app
+
+# Switch working environment
+WORKDIR /app
+
+# Copy flag
+COPY flag.txt /flag.txt
+
+# Add application
+COPY challenge .
+
+# Setup supervisor
+COPY config/supervisord.conf /etc/supervisord.conf
+
+# Expose port the server is reachable on
+EXPOSE 1337
+
+# Disable pycache
+ENV PYTHONDONTWRITEBYTECODE=1
+
+# start supervisord
+ENTRYPOINT ["/usr/bin/supervisord", "-c", "/etc/supervisord.conf"]-- pinned base image local presence --
+id=sha256:7daf79ce858583aa9d034191ef659bb8389b0a6e0782515dd4e91604360de332 arch=amd64 os=linux repodigests=["python@sha256:7daf79ce858583aa9d034191ef659bb8389b0a6e0782515dd4e91604360de332"]
+base_inspect_rc=0
+=== keepalive-check.txt ===
+== keepalive v1.3 (identity-based; GPT建议130 ② approved once) ==
+2027-01-01T21:54:02+08:00
+-- expected: pid=4476 cmdline='g3-r3-keepalive-v13-20270101 21600' starttime_ticks=1121920 ppid=4454 (/init of launching wsl.exe session; 1 after reparent) start 2027-01-01T18:10:33+08:00 expires 2027-01-02T00:10:33+08:00 --
+-- /proc/4476/stat (state ppid starttime) --
+state=S ppid=4454 starttime=1121920
+-- /proc/4476/cmdline --
+g3-r3-keepalive-v13-20270101 21600 
+-- /proc/4476/status (Name/PPid/State) --
+Name:	sleep
+State:	S (sleeping)
+PPid:	4454
+-- parent cmdline --
+/init 
+-- processes with the tag (must be exactly 1) --
+   4476    4454 Fri Jan  1 19:21:10 2027    9171 g3-r3-keepalive-v13-20270101 21600
+-- historical keepalive 474 (informational) --
+    PID    PPID                  STARTED ELAPSED COMMAND
+keepalive_pid=4476 state=S ppid=4454 ppid_ok=1 cmd='g3-r3-keepalive-v13-20270101 21600' cmd_ok=1 starttime_ticks=1121920 expected=1121920 starttime_ok=1 tagged_count=1 single_instance=1 start_wall=2027-01-01T19:21:11 elapsed_s=9171 remain_s=12429 need_s=10920
+KA_IDENTITY=PASS
+=== proxy-check.txt ===
+== 核验3 BUILD proxy ==
+2027-01-01T21:53:59+08:00
+-- expected --
+pid=1442 starttime=24127 bind=127.0.0.1 port=18080
+-- /proc stat starttime --
+starttime=24127
+-- cmdline --
+python3 /root/g3/g3_allowlist_proxy.py --port 18080 --allow httpbin.org,download.docker.com,archive.ubuntu.com,security.ubuntu.com,dl-cdn.alpinelinux.org,cdn.alpinelinux.org,pypi.org,files.pythonhosted.org --log /mnt/d/desk-top/NVIDIA DGX Spark黑客松/ic27-tmp/g3-r3-20270101/01-network/allowlist-build/proxy.log 
+-- ss -lntp 18080 (raw) --
+LISTEN 0      5           127.0.0.1:18080      0.0.0.0:*    users:(("python3",pid=1442,fd=3))        
+-- proxy.log proxy_start --
+{"ts": "2027-01-01T15:07:35.372464+08:00", "event": "proxy_start", "port": 18080, "allow": ["archive.ubuntu.com", "cdn.alpinelinux.org", "dl-cdn.alpinelinux.org", "download.docker.com", "files.pythonhosted.org", "httpbin.org", "pypi.org", "security.ubuntu.com"], "idle_timeout": 600.0}
+-- proxy script sha256 -- de4e6357b9156508c425c01f9cb585f5975de6fd69fea5787690ab462b5481ae (expected de4e6357b9156508c425c01f9cb585f5975de6fd69fea5787690ab462b5481ae)
+=== script-sha256-check.txt ===
+== 核验0 script SHA binding (v1.4) ==
+2027-01-01T21:53:59+08:00
+-- bound manifest --
+0a6b1241885f6972e475c2435219cf547b539b13882c27a811c9aa69161e388b  scripts/g3_driver_v14.py
+21ac388d79a3b9671f3ca5afecc7896f476ee406a7cea7f9ed66f0900090bef6  scripts/g3_build_v14.sh
+19b23229bd599f1c2df1598fd345456dcf720ff682501c3bdb96120df1e29a00  scripts/g3_s06_precheck_v14.sh
+-- sha256sum -c (from $EV) --
+scripts/g3_driver_v14.py: OK
+scripts/g3_build_v14.sh: OK
+scripts/g3_s06_precheck_v14.sh: OK
+sha_c_rc=0
+-- actual new (v1.4) --
+0a6b1241885f6972e475c2435219cf547b539b13882c27a811c9aa69161e388b  /mnt/d/desk-top/NVIDIA DGX Spark黑客松/ic27-tmp/g3-r3-20270101/scripts/g3_driver_v14.py
+21ac388d79a3b9671f3ca5afecc7896f476ee406a7cea7f9ed66f0900090bef6  /mnt/d/desk-top/NVIDIA DGX Spark黑客松/ic27-tmp/g3-r3-20270101/scripts/g3_build_v14.sh
+19b23229bd599f1c2df1598fd345456dcf720ff682501c3bdb96120df1e29a00  /mnt/d/desk-top/NVIDIA DGX Spark黑客松/ic27-tmp/g3-r3-20270101/scripts/g3_s06_precheck_v14.sh
+-- v1.3 FINAL (frozen; must be unchanged) --
+9255b9f1dd768e04e8d22dd5f2d00e9e39a40abcf5b02a296ef9f156c8e60f15  /mnt/d/desk-top/NVIDIA DGX Spark黑客松/ic27-tmp/g3-r3-20270101/scripts/g3_driver_v13.py
+47c1d965c23e7d7558495467898124340acfbbfd284af40e638c338bf6c64257  /mnt/d/desk-top/NVIDIA DGX Spark黑客松/ic27-tmp/g3-r3-20270101/scripts/g3_build_v13.sh
+7ce82e2f7aa918cd23504e3eb0b912b7084c7e84daba5553cc3eac7f50891d87  /mnt/d/desk-top/NVIDIA DGX Spark黑客松/ic27-tmp/g3-r3-20270101/scripts/g3_s06_precheck_v13.sh
+-- original (must be unchanged) --
+6fb08a1d7314df203ccfa569faa710b83a569b77f8073291ad7214c72ff0e2c2  /mnt/d/desk-top/NVIDIA DGX Spark黑客松/ic27-tmp/g3-r3-20270101/scripts/g3_driver.py
+d8307cd9331ecdee646d1f4b9ff7547c57480ea6e068613f7059bd6575fa3719  /mnt/d/desk-top/NVIDIA DGX Spark黑客松/ic27-tmp/g3-r3-20270101/scripts/g3_build.sh
+=== budget-monitor-check.json ===
+{
+  "checks": {
+    "state_pid_is_23164": true,
+    "state_filetime": true,
+    "state_status_ok": true,
+    "state_ts_fresh_0_to_10": true,
+    "state_mtime_fresh_0_to_10": true,
+    "windows_identity_file_fresh_le_300s": false,
+    "win_ok_true": false,
+    "win_matches_gate0_record": false
+  },
+  "state": {
+    "ts": "2027-01-01T21:53:55.507997+08:00",
+    "pid": 23164,
+    "proc_start_utc_filetime": 134432544319860552,
+    "sample_index": 5257,
+    "status": "OK",
+    "total_allocation_bytes": 3573741384,
+    "files_count": 12
+  },
+  "state_age_s": 3.904,
+  "state_mtime_age_s": 3.903,
+  "ok": false
+}=== daemon-reconcile.json ===
+{
+  "checks": {
+    "networks_identical_id_name_driver_scope": true,
+    "image_ids_equal_baseline": true,
+    "pinned_repo_digest_present": true,
+    "no_containers": true,
+    "no_volumes": true,
+    "target_tag_absent": true,
+    "build_cache_recorded": true,
+    "build_cache_unchanged_or_explained": true
+  },
+  "baseline_networks": [
+    [
+      "4176fd45e0b6",
+      "host",
+      "host",
+      "local"
+    ],
+    [
+      "467d96f082d5",
+      "bridge",
+      "bridge",
+      "local"
+    ],
+    [
+      "95a58b964086",
+      "none",
+      "null",
+      "local"
+    ]
+  ],
+  "current_networks": [
+    [
+      "4176fd45e0b6",
+      "host",
+      "host",
+      "local"
+    ],
+    [
+      "467d96f082d5",
+      "bridge",
+      "bridge",
+      "local"
+    ],
+    [
+      "95a58b964086",
+      "none",
+      "null",
+      "local"
+    ]
+  ],
+  "baseline_image_ids": [
+    "7daf79ce858583aa9d034191ef659bb8389b0a6e0782515dd4e91604360de332"
+  ],
+  "current_image_ids": [
+    "7daf79ce858583aa9d034191ef659bb8389b0a6e0782515dd4e91604360de332"
+  ],
+  "build_cache_bytes_baseline": 20780000,
+  "build_cache_bytes_now": 20780000,
+  "ok": true
+-- EV 03-image listing after (must be unchanged) --
+budget-estimate
+build-attempt1
+build-attempt2
+build-attempt3
+digest
+engine-start
+image-inspect
+probe-legacy-20270101T211838
+probe-legacy-p2-retry-20270101T213753
+pull
+SANDBOX=/tmp/v14-precheck-dryrun-20270101T215359
+COPIED_TO=/mnt/d/desk-top/NVIDIA DGX Spark黑客松/ic27-tmp/g3-r3-20270101/_gateB-helper/precheck-v14-dryrun-20270101T215359/sb
