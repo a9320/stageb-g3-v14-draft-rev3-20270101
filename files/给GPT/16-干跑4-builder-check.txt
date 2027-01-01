@@ -1,0 +1,108 @@
+== 核验5 legacy builder (DOCKER_BUILDKIT=0 docker build) availability ==
+2027-01-01T22:28:28+08:00
+-- docker client/server version --
+client=29.10.2 server=29.10.2
+-- informational only (NOT used by S06 v1.4): docker buildx version --
+github.com/docker/buildx v0.39.1 334b63fe2bb0f0e89a8fd067704a0d113f57ec25
+-- DOCKER_BUILDKIT=0 docker build --help (legacy builder) --
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            BuildKit is currently disabled; enable it by removing the DOCKER_BUILDKIT=0
+            environment-variable.
+
+Usage:  docker build [OPTIONS] PATH | URL | -
+
+Build an image from a Dockerfile
+
+Aliases:
+  docker image build, docker build, docker builder build
+
+Options:
+      --add-host list          Add a custom host-to-IP mapping ("host:ip")
+      --build-arg list         Set build-time variables
+      --cache-from strings     Images to consider as cache sources
+      --cgroup-parent string   Set the parent cgroup for the "RUN"
+                               instructions during build
+      --compress               Compress the build context using gzip
+      --cpu-period int         Limit the CPU CFS (Completely Fair
+                               Scheduler) period
+      --cpu-quota int          Limit the CPU CFS (Completely Fair
+                               Scheduler) quota
+  -c, --cpu-shares int         CPU shares (relative weight)
+      --cpuset-cpus string     CPUs in which to allow execution (0-3, 0,1)
+      --cpuset-mems string     MEMs in which to allow execution (0-3, 0,1)
+  -f, --file string            Name of the Dockerfile (Default is
+                               "PATH/Dockerfile")
+      --force-rm               Always remove intermediate containers
+      --iidfile string         Write the image ID to the file
+      --isolation string       Container isolation technology
+      --label list             Set metadata for an image
+  -m, --memory bytes           Memory limit
+      --memory-swap bytes      Swap limit equal to memory plus swap: -1
+                               to enable unlimited swap
+      --network string         Set the networking mode for the RUN
+                               instructions during build (default "default")
+      --no-cache               Do not use cache when building the image
+      --platform string        Set platform if server is multi-platform
+                               capable
+      --pull                   Always attempt to pull a newer version of
+                               the image
+  -q, --quiet                  Suppress the build output and print image
+                               ID on success
+      --rm                     Remove intermediate containers after a
+                               successful build (default true)
+      --security-opt strings   Security options
+      --shm-size bytes         Size of "/dev/shm"
+  -t, --tag list               Name and optionally a tag in the
+                               "name:tag" format
+      --target string          Set the target build stage to build.
+      --ulimit ulimit          Ulimit options (default [])
+legacy_help_rc=0
+-- Dockerfile.effective present? --
+-rwxrwxrwx 1 root root 677 Jan  1 15:07 /mnt/d/desk-top/NVIDIA DGX Spark黑客松/ic27-tmp/g3-r3-20270101/04-compose/Dockerfile.effective
+-- build-context present (GPT138 P1-3)? --
+build_context_present=true
+drwxr-xr-x 7 root root 4096 Jan  1 15:05 /root/g3-r3/build-context
+-- BuildKit-only syntax scan in Dockerfile.effective (all counts must be 0) --
+mount_flag_hits=0
+secret_flag_hits=0
+ssh_flag_hits=0
+run_network_hits=0
+heredoc_hits=0
+syntax_directive_hits=0
+-- Dockerfile.effective (read-only) --
+FROM python:3.11-alpine@sha256:7daf79ce858583aa9d034191ef659bb8389b0a6e0782515dd4e91604360de332
+
+# Install packages
+RUN apk add --no-cache --update supervisor
+
+# Upgrade pip
+RUN python -m pip install --upgrade pip
+
+# Install dependencies
+RUN pip install Flask colorama
+
+# Setup app
+RUN mkdir -p /app
+
+# Switch working environment
+WORKDIR /app
+
+# Copy flag
+COPY flag.txt /flag.txt
+
+# Add application
+COPY challenge .
+
+# Setup supervisor
+COPY config/supervisord.conf /etc/supervisord.conf
+
+# Expose port the server is reachable on
+EXPOSE 1337
+
+# Disable pycache
+ENV PYTHONDONTWRITEBYTECODE=1
+
+# start supervisord
+ENTRYPOINT ["/usr/bin/supervisord", "-c", "/etc/supervisord.conf"]-- pinned base image local presence --
+id=sha256:7daf79ce858583aa9d034191ef659bb8389b0a6e0782515dd4e91604360de332 arch=amd64 os=linux repodigests=["python@sha256:7daf79ce858583aa9d034191ef659bb8389b0a6e0782515dd4e91604360de332"]
+base_inspect_rc=0
