@@ -1,0 +1,20 @@
+{
+  "schema": "g3-probe-legacy-p2-retry-v1",
+  "probe": "P2 retry (GPT136 Phase B, single attempt)",
+  "ts": "20270101T213753",
+  "isolation_before": {
+    "rp_filter_all": "0",
+    "rp_filter_eth0": "0"
+  },
+  "build_rc": 0,
+  "elapsed_s": 3.33,
+  "build_ok": true,
+  "proxy_delta_pypi": true,
+  "proxy_delta_allowed": true,
+  "proxy_delta_upstream_error": false,
+  "cleanup_ok": true,
+  "baseline_ok": true,
+  "proxy_lines_before": 18,
+  "proxy_lines_after": 20,
+  "P2_PASS": true
+}
