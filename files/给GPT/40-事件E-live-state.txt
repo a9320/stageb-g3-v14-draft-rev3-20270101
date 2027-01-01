@@ -1,0 +1,15 @@
+== live state (read-only) ==
+2027-01-01T22:29:11+08:00
+rp_filter_all=2
+rp_filter_eth0=0
+rule100=1
+table100_default=1
+main_default=0
+-- ip -6 route show --
+fe80::/64 dev eth0 proto kernel metric 256 pref medium
+fe80::/64 dev docker0 proto kernel metric 256 linkdown pref medium
+proxy_listen=1
+dockerd=1000
+uptime=22499.89 134137.50
+-- keepalive 4476 --
+   4476    4454 Fri Jan  1 19:21:10 2027   11280 g3-r3-keepalive-v13-20270101 21600
