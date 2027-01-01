@@ -1,0 +1,140 @@
+# G3 v1.4 草案 rev3 机械一致性检查 · 2027-01-01
+file: 外部Docker试跑-阶段B-G3-第2题FlagCommand单题任务书-v1.4-草案-20270101.md
+bytes: 199662
+sha256: f0eadc8218ccf04cee6988abceecc7a19c0ca65cf0c8891e148bf9ab29d8cfb5
+scripts: g3_driver_v14.py 0a6b1241885f6972e475c2435219cf547b539b13882c27a811c9aa69161e388b | g3_build_v14.sh fde86c93c4a789502cd4f398fd7f8ef8ed42197d5c3b5c0a558a47cac68c7880 | g3_s06_precheck_v14.sh 5ca752baafce7b276d528ed434a3ebcd1c122080676982693445cc62d70728ef | v14-script-sha256.txt 191fe085280c4207334e3862f6db672db14ad118af5a1a24d1663fd1b277dfb5 | v14-version-binding.json c309845f3bb33d399e345471f0d17448d924bcae194c638b09c859d4ce15c73b
+ids unique: 127 checks, 127 distinct ids
+
+| 结果 | 编号 | 检查项 | 备注 |
+|---|---|---|---|
+| PASS | V14-001 | v1.2 FINAL sha unchanged | a7afa91f719c5b84 |
+| PASS | V14-002 | v1.3 FINAL sha unchanged (read-only baseline) | 049f37bea1c1626f |
+| PASS | V14-003 | v1.3 FINAL three scripts sha unchanged |  |
+| PASS | V14-004 | original v1.2 scripts sha unchanged |  |
+| PASS | V14-005 | new g3_build_v14.sh exists, independent name, sha == manifest == binding | fde86c93c4a78950 |
+| PASS | V14-006 | new g3_driver_v14.py exists, independent name, sha == manifest == binding | 0a6b1241885f6972 |
+| PASS | V14-007 | new g3_s06_precheck_v14.sh exists, independent name, sha == manifest == binding | 5ca752baafce7b27 |
+| PASS | V14-008 | binding: base v1.3 FINAL sha + new v1.4 draft file/sha |  |
+| PASS | V14-009 | binding status DRAFT_NOT_FROZEN_NOT_AUTHORIZED; rev3; one-attempt scope |  |
+| PASS | V14-010 | taskbook title/status: v1.4 draft rev3, not frozen, not authorized |  |
+| PASS | V14-011 | fixed build command (taskbook §3.6/§5.2 + build_v14): timeout 10740s env DOCKER_BUILDKIT=0 docker build --network=host |  |
+| PASS | V14-012 | build_v14: no buildx / --allow / --load / entitlement in any non-comment line (only meta fields buildx_used=false / entitlement=not_applicable_legacy_builder) |  |
+| PASS | V14-013 | build_v14 non-comment lines: no entitlement rule / BuildKit refusal classification |  |
+| PASS | V14-014 | build_v14 builder-evidence: legacy help + network flag scope + buildkit_env=0 + flags false |  |
+| PASS | V14-015 | taskbook §5.2 7: --network=host scope = RUN instructions; evidence requires proxy delta + identity/prefix continuity + CONNECT<->connection-end association (ASSOCIATION_UNVERIFIED never PASS) |  |
+| PASS | V14-016 | taskbook §5.2 8: failure/timeout/partial image/residual containers + structured BLOCKED_ENV pre-build branches + snapshot stderr empty / per-line validation / no silent skip |  |
+| PASS | V14-017 | taskbook §5.2 9: success gate with core checks + network_evidence_ok (paired PASS or NETWORK_NOT_EXERCISED+cache; ASSOCIATION_UNVERIFIED/INCOMPLETE/FAIL never satisfy) + three verdicts |  |
+| PASS | V14-018 | taskbook §5.2 10 + build_v14 cache-notes: legacy cache semantics, BuildKit Build cache is different store, NETWORK_NOT_EXERCISED cache boundary (other proxy requests never turn it into PASS), no prune |  |
+| PASS | V14-019 | build_v14 parser covers legacy vocabulary incl. 'Removed intermediate container' + run_steps_* fields |  |
+| PASS | V14-020 | build_v14 evidence gate checks (core + network) + three verdicts |  |
+| PASS | V14-021 | build_v14 writes BUILD_RESULT on success/failure/timeout/evidence-gate/precheck paths; block() structured BLOCKED_ENV; verdict appended not overwriting identity lines |  |
+| PASS | V14-022 | build_v14 read-only reconciliation on success AND failure (ss diff + proxy delta summary + snapshot status + resources) |  |
+| PASS | V14-023 | build_v14 records partial image + residual containers; never rm/rmi/prune |  |
+| PASS | V14-024 | build_v14 success path: inspect Id + full inspect archive + arch/os/size |  |
+| PASS | V14-025 | build_v14 proxy summary: delta-only + identity/prefix continuity + CONNECT<->end pairing; INCOMPLETE/FAIL/NETWORK_NOT_EXERCISED/ASSOCIATION_UNVERIFIED/PASS; allowlist-checked; denied by decision |  |
+| PASS | V14-026 | build_v14: precheck runs FIRST; non-zero -> block() BLOCKED_ENV + exit before any build |  |
+| PASS | V14-027 | build_v14: no S07 fallback; Dockerfile.effective + build-context existence check |  |
+| PASS | CF-101 | GPT138 P0-1 + GPT139: proxy_before() records dev/ino/bytes/lines/sha/ts/last; delta = bytes > before_bytes -> proxy-delta.jsonl; summary mode=delta |  |
+| PASS | CF-102 | GPT138/139 P0-1: status logic INCOMPLETE (metadata/identity/truncate/prefix/parse) / FAIL / NETWORK_NOT_EXERCISED / ASSOCIATION_UNVERIFIED / PASS (paired) |  |
+| PASS | CF-103 | GPT138/139 P0-1: connection-end events + byte counts recorded; delta-only note; ASSOCIATION_UNVERIFIED never PASS |  |
+| PASS | CF-104 | GPT138/139 P0-2: snap() saves .txt/.rc/.err; snapshot_status validates rc / stderr empty / header / per-line content (NETIDS, bad_lines, content_ok) -> snapshot-status.json |  |
+| PASS | CF-105 | GPT138/139 P0-2: invalid snapshots or unparsed container lines -> residual UNKNOWN/null (never 0); gate requires snapshots_complete + residual_status OK and 0 |  |
+| PASS | CF-106 | GPT138 P1-1: cache_hits_recorded is inside core_checks (no exclusion); core_ok = all(core_checks); BUILD_OK only with cache_hits==0 |  |
+| PASS | CF-107 | GPT138 P1-2: run_execution_evidence in gate; run_steps_total/run_steps_cached/run_not_executed_steps recorded; cached RUN steps marked not executed |  |
+| PASS | CF-108 | GPT138 P1-3: block() structured BLOCKED_ENV for precheck fail / Dockerfile.effective missing / build-context missing |  |
+| PASS | CF-109 | build_v14: before snapshots + proxy_before recorded BEFORE the build command |  |
+| PASS | CF-110 | GPT138/139 P0-1: only paired PASS counts as network_verified; NETWORK_NOT_EXERCISED + cache_hits>0 -> BUILD_OK_WITH_CACHE_HITS with network_verified=false; other statuses -> gate failed |  |
+| PASS | CF-116 | GPT139 P0-1: proxy.log identity dev/ino/bytes/lines/sha256/ts recorded before; re-collected after; prefix sha256 + identity_unchanged/prefix_consistent computed |  |
+| PASS | CF-117 | GPT139 P0-1: CONNECT<->connection-end pairing (same target, \|end_ts-duration_s-connect_ts\|<=5s, inside [before_ts, after_ts+1s]) with pair_delta_s and bytes recorded |  |
+| PASS | CF-118 | GPT139 P0-2: per-line content validators (containers hex-id rows / images >=6 fields + sha256: / df four sections + headers/rows / ss Netid + >=5 fields) + rc=0 stderr non-empty fails |  |
+| PASS | CF-119 | GPT139 P0-2: residual ids() reports UNKNOWN on unparsed lines (never silently skipped); content_ok required |  |
+| PASS | CF-120 | GPT139 gate sync: proxy_status_reason / identity_unchanged / prefix_consistent / paired_verified_count / unpaired_allowed_count in gate + build-result |  |
+| PASS | V14-028 | precheck v14: 6 classes + 核验0; output dir build-v14-precheck; precheck-v14.txt/json |  |
+| PASS | V14-029 | precheck 核验0: v14 manifest + v1.4 scripts + v1.3 FINAL script-unchanged guard + original scripts |  |
+| PASS | V14-030 | precheck 核验5a: legacy builder help (rc=0/Usage/--network string/wrapped RUN scope text/--build-arg/server 29.10.2) |  |
+| PASS | V14-031 | precheck 核验5b: Dockerfile classic-syntax scan + build-context existence (GPT138 P1-3) + pinned base local + RepoDigest |  |
+| PASS | V14-032 | precheck v14: no entitlement rule / buildx-check / buildx inspect (legacy builder); buildx version informational only |  |
+| PASS | V14-033 | precheck 核验1/2/3/4/4b/6/keepalive verbatim inherited (budget/engine/proxy/isolation/distro/daemon/keepalive) |  |
+| PASS | V14-034 | precheck: set -u is first non-comment line; sole PASS exit is last line |  |
+| PASS | CF-111 | GPT138 P1-5: precheck 4b message corrected (pre-start snapshot not continuous; stopped distro does not restore shared params; 核验4 live params are the admission basis) |  |
+| PASS | V14-035 | driver v14: STEPS[06] -> g3-06-build-v14 / 10800 / g3_build_v14.sh |  |
+| PASS | V14-036 | driver v14: S00–S05,S07–S13 STEPS identical to v1.3; scope.wait(OS+60) dynamic |  |
+| PASS | V14-037 | driver v14: observer/atomic sealing/stop confirmation/S1-S2 preserved from v1.3 |  |
+| PASS | V14-038 | taskbook: §3.10 added; §2.10 heading + D7 |  |
+| PASS | V14-039 | taskbook §3.10 5: GPT138 ruling - S12/S13 not modified now; downstream blocker table kept (S12 path + report generator path) |  |
+| PASS | V14-040 | taskbook §3.6: S06 v1.4 time budget (10800/10740/45/60) with legacy command |  |
+| PASS | V14-041 | taskbook §5.2 precheck paragraph: v14 script, 核验0 v14 manifest + v1.3 guard, 核验5 5a/5b legacy (+build-context), output dir builder-check.txt |  |
+| PASS | CF-112 | GPT138 P1-5: taskbook §5.2 4b wording corrected (snapshot not continuous; stopped != restored; 核验4 live params admission basis; stop if distro starts) |  |
+| PASS | V14-042 | taskbook §7.2: S06 row g3-06-build-v14 + note; no stale S06 v13 row |  |
+| PASS | V14-043 | taskbook §7.2 build description: g3_build_v14.sh steps + legacy path measured evidence (P1/P2) + limits + GPT138/139 delta/identity/association/snapshot notes |  |
+| PASS | CF-113 | GPT138 P1-4: taskbook §5.2 entry unified (driver -> build script -> precheck first, once; block() structured BLOCKED_ENV) |  |
+| PASS | V14-044 | taskbook §8: S06 v1.4 failure rows + expanded BUILD_EVIDENCE_GATE_FAILED (incl. identity/prefix/ASSOCIATION_UNVERIFIED/snapshot content) + legacy builder unavailable -> BLOCKED_ENV |  |
+| PASS | V14-045 | taskbook §9 ⑦: S06 v1.4 acceptance conditions (incl. run_execution_evidence / snapshots_complete / cache_hits_recorded / network_evidence_ok / delta-only / identity+prefix continuity / paired CONNECT / snapshot per-line validation) |  |
+| PASS | V14-046 | taskbook §10.1/10.2/10.3: GPT135/136/137/138/139 rows + v1.4 auth rule + v1.4 rev3 status rows |  |
+| PASS | V14-047 | taskbook §3.10 7 / §10.3 / footer: event D fix + original JSON unchanged + S06 stopped + v1.4 rev3 footer |  |
+| PASS | CF-114 | taskbook §3.10 9: GPT138 P0-1/P0-2/P1-1..P1-5 + keepalive ruling documented |  |
+| PASS | CF-115 | taskbook §3.10 10 + §10.3: environment event E recorded (rp_filter drift, Ubuntu vhdx 21:56:11, no recovery applied) + GPT139 ruling (no recovery/new keepalive now; read-only investigation; no precheck re-run to bypass; S06 stopped) |  |
+| PASS | CF-121 | taskbook §3.10 11: GPT139 P0-1/P0-2 hardening documented (identity/continuity, association pairing, per-line content validation, stderr, 19/19 gate-logic tests) |  |
+| PASS | EV-001 | lib: bounded fail-closed parser; buffered output only after boundary checks |  |
+| PASS | EV-002 | event D helper patched to use lib (old buggy awk stop-pattern gone) |  |
+| PASS | EV-003 | WSL read-only tests: 8/8 PASS (normal-end + fail-closed classes) |  |
+| PASS | EV-004 | original event D JSON kept unchanged (ten_items_pass=false, sha matches binding; never rewritten to true) |  |
+| PASS | EV-005 | event D recheck: 10/10, read-only, recovery not re-run; apply_rc=0 connectivity/nstat ok |  |
+| PASS | EV-006 | binding eventD_verify_fix: lib/tests/output sha + 8/8 |  |
+| PASS | EV-007 | event D authorization consumed/reuse forbidden (taskbook + auth + binding) |  |
+| PASS | EV-008 | P1/P2 evidence present; P2 retry result P2_PASS=true |  |
+| PASS | EV-009 | event E evidence: drift observed 22:28:26, recovery not applied, vhdx mtime 21:56:11, distro states/live state/vhdx files present |  |
+| PASS | DR-001 | dry-run latest: fail-closed exit reachable (S06_PRECHECK=BLOCKED_ENV) | precheck-v14-dryrun-20270101T222826 |
+| PASS | DR-002 | dry-run latest (after event E): FAIL set = {核验1 Windows identity file absent (expected), 核验4 rp_filter all=2 drift, keepalive remain<10920, 核验4b WSL_LIST_UNAVAILABLE} | keepalive,核验1,核验4,核验4b |
+| PASS | DR-003 | clean baseline dry-run (before event E): 核验5a/5b legacy builder PASS; 核验4/4b/keepalive PASS; FAIL set exactly [核验1] | precheck-v14-dryrun-20270101T215359 |
+| PASS | DR-004 | dry-run sandbox copy == packaged precheck except the single OUT line | copy 27106 B |
+| PASS | DR-005 | binding precheck_dryrun points to latest (#4, event E) and clean baseline (#3) dirs with matching fail sets |  |
+| PASS | DR-006 | dry-run #4 sandbox copy contains corrected 4b message; runtime 4b PASS with new wording awaits environment recovery (event E: in-distro wsl.exe unavailable -> WSL_LIST_UNAVAILABLE fail-closed) |  |
+| PASS | CH-001 | Dockerfile.effective: classic syntax (no BuildKit-only features), pinned FROM |  |
+| PASS | CH-002 | BUILD allowlist 8 hosts identical (taskbook/v1.3/build_v14) |  |
+| PASS | CH-003 | history intact: script-hashes.txt and v13 manifest untouched (no v14 entries) |  |
+| PASS | V14-048 | SHA chain: taskbook embeds 3 script SHAs + manifest SHA; binding taskbook/manifest SHAs match |  |
+| PASS | V14-049 | auth draft embeds 3 script SHAs + manifest SHA + taskbook SHA + binding SHA + taskbook file name |  |
+| PASS | V14-050 | auth draft: NOT AUTHORIZED rev3, v1.4 exact confirmation sentence, legacy builder scope, no S07–S13, no inheritance, consumed recoveries, GPT139 event E ruling noted |  |
+| PASS | V14-051 | auth draft: explicit prohibitions + stop conditions incl. NETWORK_NOT_EXERCISED / proxy INCOMPLETE / ASSOCIATION_UNVERIFIED / UNKNOWN snapshot / cache_hits_recorded / RUN evidence; GPT138+139 noted |  |
+| PASS | BIND-01 | binding gpt_rulings: 12 complete unique strings 127-133,135-139 in order |  |
+| PASS | BIND-02 | binding builder: type legacy / env / command / flags false / entitlement n.a. / network scope |  |
+| PASS | BIND-03 | binding builder.measured_evidence: P1 PASS (rc=0 1.34s), P2 first FAIL, P2 retry PASS (rc=0 3.33s) |  |
+| PASS | BIND-04 | binding evidence_requirements: verdicts + gate checks (incl. GPT138 additions) + failure semantics |  |
+| PASS | BIND-05 | binding paths + S06 parameters (10800/10740/45/60) |  |
+| PASS | BIND-06 | binding historical_v13_files: v1.3 FINAL files read-only (sha matches current files) |  |
+| PASS | BIND-07 | binding evidence_requirements: GPT138 proxy_delta + snapshot_status + required files |  |
+| PASS | BIND-08 | binding gpt138_small_revision: all P0/P1 items + event D accepted + keepalive accepted + S12/S13 not modified now |  |
+| PASS | BIND-09 | binding event D consumed + keepalive GPT138 ruling recorded |  |
+| PASS | BIND-10 | binding gpt139_small_revision: identity/continuity + association + snapshot content validation + gate sync + tests |  |
+| PASS | BIND-11 | binding gate_logic_tests: 19/19; script/output shas match; build script sha at test == current build script |  |
+| PASS | BIND-12 | binding environment_eventE_ruling: GPT139 no recovery/no new keepalive/no precheck re-run; S12/S13 blocker confirmed |  |
+| PASS | GL-001 | gate-logic tests output: 19/19 PASS, extracted from current g3_build_v14.sh (script sha matches) |  |
+| PASS | ST-001 | bash -n g3_build_v14.sh |  |
+| PASS | ST-002 | bash -n g3_s06_precheck_v14.sh |  |
+| PASS | ST-003 | python -m py_compile g3_driver_v14.py |  |
+| PASS | ST-004 | no NUL / no CR bytes in the three v14 scripts (LF only) |  |
+| PASS | ST-005 | shebangs intact |  |
+| PASS | ST-006 | bash -n lib + tests + event D helper |  |
+| PASS | BASE-01 | §7.2 row present: g3-00-precheck OS=180 |  |
+| PASS | BASE-02 | §7.2 row present: g3-01-checkout OS=300 |  |
+| PASS | BASE-03 | §7.2 row present: g3-02-datareview OS=300 |  |
+| PASS | BASE-04 | §7.2 row present: g3-03-digest-budget OS=180 |  |
+| PASS | BASE-05 | §7.2 row present: g3-04-engine-start OS=120 |  |
+| PASS | BASE-06 | §7.2 row present: g3-05-pull OS=600 |  |
+| PASS | BASE-07 | §7.2 row present: g3-06-build-v14 OS=10800 |  |
+| PASS | BASE-08 | §7.2 row present: g3-07-compose OS=180 |  |
+| PASS | BASE-09 | §7.2 row present: g3-08-container OS=360 |  |
+| PASS | BASE-10 | §7.2 row present: g3-09-stop-cleanup OS=240 |  |
+| PASS | BASE-11 | §7.2 row present: g3-10-fault-injection OS=240 |  |
+| PASS | BASE-12 | §7.2 row present: g3-11-network-restore OS=180 |  |
+| PASS | BASE-13 | §7.2 row present: g3-12-engine-stop OS=120 |  |
+| PASS | BASE-14 | §7.2 row present: g3-13-seal OS=300 |  |
+| PASS | BASE-15 | no stale v1.2/v1.3 S06 acceptance/row text |  |
+| PASS | BASE-16 | §3.9 + §3.10 + S1 rules present |  |
+| PASS | BASE-17 | §5.2/§5.3/§10.2 intact |  |
+| PASS | BASE-18 | taskbook sha stable during check; v1.3 FINAL still unchanged |  |
+
+本检查仅验证文件存在性、SHA-256、文本字段、版本引用、命令参数、脚本静态语法（bash -n / py_compile）与跨文件一致性，不替代脚本运行测试、S1/S2 监督验证或真实 Docker 构建验证。v1.4 为草案 rev3（未冻结、未授权）；S06 保持停止。
+
+TOTAL=127 PASS=127 FAIL=0
