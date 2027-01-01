@@ -1,0 +1,15 @@
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            BuildKit is currently disabled; enable it by removing the DOCKER_BUILDKIT=0
+            environment-variable.
+
+Sending build context to Docker daemon  2.048kB
+Step 1/2 : FROM python:3.11-alpine@sha256:7daf79ce858583aa9d034191ef659bb8389b0a6e0782515dd4e91604360de332
+ ---> 7daf79ce8585
+Step 2/2 : RUN wget -q -O /dev/null https://pypi.org/simple/ || python -c "import urllib.request;print(urllib.request.urlopen('https://pypi.org', timeout=10).status)"
+ ---> Running in b5852a52ece3
+[91mwget: can't connect to remote host (198.18.0.107): Network unreachable
+[0m200
+ ---> Removed intermediate container b5852a52ece3
+ ---> 2d264d5b80a4
+Successfully built 2d264d5b80a4
+Successfully tagged g3-probe-legacy:p2
