@@ -1,0 +1,19 @@
+{
+  "schema": "g3-isolation-recovery-event-v1",
+  "event": "isolation-recovery-event-D",
+  "run_id": "g3-r3-20270101",
+  "authority": "GPT建议136 §1 阶段 A (one-time isolation recovery; separate from consumed 六-A / event C)",
+  "executed_at": "2027-01-01T21:37:11+0800",
+  "script": "/root/g2/g1c_apply_isolation.sh",
+  "script_sha256": "63eac81fe33e59e48a44d4b6318081b828aecccf04263e533b94f7bd99e9dcaa",
+  "apply_rc": 0,
+  "ten_items_pass": false,
+  "ten_items_reasons": " ipv6-non-link-local;",
+  "distro_states_ok": true,
+  "connectivity_ok": true,
+  "nstat_before": "57",
+  "nstat_after": "57",
+  "nstat_ok": true,
+  "consumed": true,
+  "evidence_dir": "D:/desk-top/NVIDIA DGX Spark黑客松/ic27-tmp/g3-r3-20270101/00-precheck/gateB-pre-s00/isolation-recovery-eventD-20270101T213710"
+}
