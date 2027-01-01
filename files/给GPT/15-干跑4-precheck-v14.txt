@@ -1,0 +1,15 @@
+== G3 S06 v1.4 precheck (read-only; legacy builder per GPT建议137) ==
+2027-01-01T22:28:27+08:00
+PASS  核验0 新脚本 SHA 与 v14-script-sha256.txt 一致
+PASS  核验0 原脚本 SHA 不变（driver 6fb08a1d… / build d8307cd9…）
+PASS  核验0 v1.3 FINAL 冻结脚本 SHA 不变（driver 9255b9f1… / build 47c1d965… / precheck 7ce82e2f…）
+FAIL  核验1 预算监控身份或新鲜度无法确认（见 budget-monitor-check.json）
+PASS  核验2 Docker Engine active×3 / ServerVersion 29.10.2 / 无 TCP
+PASS  核验3 BUILD 代理 pid 1442 / starttime 24127 / 脚本 SHA de4e6357… / 精确绑定 127.0.0.1:18080 且无其他 18080 监听 / proxy_start allow 恰 8 主机 / idle 600.0
+FAIL  核验4 G1 隔离缺失或不一致（只读，不重新应用）: rp_filter_all_eth0=20(exp 00);
+PASS  核验5a 经典构建器可用（DOCKER_BUILDKIT=0 docker build --help rc=0；Usage: docker build [OPTIONS]；--network string = Set the networking mode for the RUN instructions during build（帮助输出换行显示）；--build-arg；server 29.10.2；不使用 buildx/BuildKit、不涉及 entitlement）
+PASS  核验5b 经典构建器只读可用性：Dockerfile.effective 存在且无 BuildKit-only 语法（--mount/--secret/--ssh/RUN --network/heredoc/# syntax 均 0 命中）；build-context 存在（/root/g3-r3/build-context）；pinned base 镜像本地存在且 RepoDigests 含 python@sha256:7daf79…e332（无拉取）
+PASS  核验6 daemon 资源身份对账：网络 ID/名/驱动/作用域==S04 基线；镜像 ID==基线且 RepoDigest 含 pinned；无容器/卷；目标 tag 不存在；build cache 基线==当前
+FAIL  keepalive v1.3 PID 4476 身份不符、非唯一实例或剩余不足 10920 s（state=S cmd='g3-r3-keepalive-v13-20270101 21600'(ok=1) st=1121920(exp 1121920) ppid=4454 count=1 remain=10357）→ BLOCKED_ENV（不得自行续期/重启/另起第二个）
+FAIL  核验4b WSL 发行版状态无法读取（wsl.exe -l -v 不可用）→ BLOCKED_ENV
+S06_PRECHECK=BLOCKED_ENV
