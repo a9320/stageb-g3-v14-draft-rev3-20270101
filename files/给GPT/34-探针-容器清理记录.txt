@@ -1,0 +1,248 @@
+== GPT136 §2 container rm (only 1ebea43c7e05) ==
+2027-01-01T21:37:03+08:00
+-- inspect (raw) --
+[
+    {
+        "Id": "1ebea43c7e052e7b9092ed6e6081bc019818aafce3d43f26264c76d2e11a1feb",
+        "Created": "2027-01-01T13:18:43.72762084Z",
+        "Path": "/bin/sh",
+        "Args": [
+            "-c",
+            "wget -q -O /dev/null https://pypi.org/simple/ || python -c \"import urllib.request;print(urllib.request.urlopen('https://pypi.org', timeout=10).status)\""
+        ],
+        "State": {
+            "Status": "exited",
+            "Running": false,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 0,
+            "ExitCode": 1,
+            "Error": "",
+            "StartedAt": "2027-01-01T13:18:43.762198806Z",
+            "FinishedAt": "2027-01-01T13:18:54.088147874Z"
+        },
+        "Image": "sha256:7daf79ce858583aa9d034191ef659bb8389b0a6e0782515dd4e91604360de332",
+        "ResolvConfPath": "/var/lib/docker/containers/1ebea43c7e052e7b9092ed6e6081bc019818aafce3d43f26264c76d2e11a1feb/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/1ebea43c7e052e7b9092ed6e6081bc019818aafce3d43f26264c76d2e11a1feb/hostname",
+        "HostsPath": "/var/lib/docker/containers/1ebea43c7e052e7b9092ed6e6081bc019818aafce3d43f26264c76d2e11a1feb/hosts",
+        "LogPath": "",
+        "Name": "/jolly_cartwright",
+        "RestartCount": 0,
+        "Driver": "overlayfs",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": null,
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "none",
+                "Config": {}
+            },
+            "NetworkMode": "host",
+            "PortBindings": null,
+            "RestartPolicy": {
+                "Name": "no",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": null,
+            "CapDrop": null,
+            "CgroupnsMode": "private",
+            "Dns": null,
+            "DnsOptions": null,
+            "DnsSearch": null,
+            "ExtraHosts": null,
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": null,
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 0,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": null,
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": null,
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 0,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "Storage": {
+            "RootFS": {
+                "Snapshot": {
+                    "Name": "overlayfs"
+                }
+            }
+        },
+        "Mounts": [],
+        "Config": {
+            "Hostname": "LAPTOP-7UVF08QB",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": false,
+            "AttachStderr": false,
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "LANG=C.UTF-8",
+                "GPG_KEY=A035C8C19219BA821ECEA86B64E628F8D684696D",
+                "PYTHON_VERSION=3.11.18",
+                "PYTHON_SHA256=9120e0a653868f6e3698d36cdd99e5a58903ec9469e448f21d98f7b16d8fa290",
+                "NO_PROXY=localhost,127.0.0.1",
+                "HTTP_PROXY=http://127.0.0.1:18080",
+                "HTTPS_PROXY=http://127.0.0.1:18080"
+            ],
+            "Cmd": [
+                "/bin/sh",
+                "-c",
+                "wget -q -O /dev/null https://pypi.org/simple/ || python -c \"import urllib.request;print(urllib.request.urlopen('https://pypi.org', timeout=10).status)\""
+            ],
+            "Healthcheck": {
+                "Test": [
+                    "NONE"
+                ]
+            },
+            "Image": "sha256:7daf79ce858583aa9d034191ef659bb8389b0a6e0782515dd4e91604360de332",
+            "Volumes": null,
+            "WorkingDir": "/",
+            "Entrypoint": null,
+            "Labels": {}
+        },
+        "NetworkSettings": {
+            "SandboxID": "",
+            "SandboxKey": "",
+            "Ports": {},
+            "Networks": {
+                "host": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": null,
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "4176fd45e0b6211e5c0e38a87dde8252ab90842fa23781e3ff8f6b49b71c36c9",
+                    "EndpointID": "",
+                    "Gateway": "",
+                    "IPAddress": "",
+                    "MacAddress": "",
+                    "IPPrefixLen": 0,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": null
+                }
+            }
+        },
+        "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:7daf79ce858583aa9d034191ef659bb8389b0a6e0782515dd4e91604360de332",
+            "size": 1735,
+            "platform": {
+                "architecture": "amd64",
+                "os": "linux"
+            }
+        }
+    }
+]
+-- verify fields --
+name=/jolly_cartwright image=sha256:7daf79ce858583aa9d034191ef659bb8389b0a6e0782515dd4e91604360de332 status=exited exitcode=1
+-- docker rm 1ebea43c7e052e7b9092ed6e6081bc019818aafce3d43f26264c76d2e11a1feb --
+1ebea43c7e052e7b9092ed6e6081bc019818aafce3d43f26264c76d2e11a1feb
+rm_rc=0
+-- post: ps -a / images / networks / volumes / df --
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+REPOSITORY   TAG       DIGEST                                                                    IMAGE ID                                                                  CREATED       SIZE
+python       <none>    sha256:7daf79ce858583aa9d034191ef659bb8389b0a6e0782515dd4e91604360de332   sha256:7daf79ce858583aa9d034191ef659bb8389b0a6e0782515dd4e91604360de332   2 weeks ago   84.1MB
+NETWORK ID                                                         NAME      DRIVER    SCOPE
+467d96f082d5b9461128c1b770b838c7dd9b9ae591a4d2e530e162c0ee2649cc   bridge    bridge    local
+4176fd45e0b6211e5c0e38a87dde8252ab90842fa23781e3ff8f6b49b71c36c9   host      host      local
+95a58b964086788c4bb64cb452501bd40419bacc182738227cd27978c69c4f8d   none      null      local
+DRIVER    VOLUME NAME
+Images space usage:
+
+REPOSITORY   TAG       IMAGE ID       CREATED       SIZE      SHARED SIZE   UNIQUE SIZE   CONTAINERS
+<none>       <none>    7daf79ce8585   2 weeks ago   84.1MB    0B            84.1MB        0
+
+Containers space usage:
+
+CONTAINER ID   IMAGE     COMMAND   LOCAL VOLUMES   SIZE      CREATED   STATUS    NAMES
+
+Local Volumes space usage:
+
+VOLUME NAME   LINKS     SIZE
+
+Build cache usage: 20.78MB
+
+CACHE ID       CACHE TYPE     SIZE      CREATED        LAST USED      USAGE     SHARED
+6dsq0dotka5s   regular        3.87MB    26 hours ago   26 hours ago   1         true
+w5rvmh4n2wf7   regular        412kB     26 hours ago   26 hours ago   1         true
+kckvsoti5rdq   regular        16.2MB    26 hours ago   26 hours ago   1         true
+rwd5p4b8l8n7   source.local   8.19kB    26 hours ago   6 hours ago    6         false
+fstg3l093rv7   regular        249B      26 hours ago   6 hours ago    6         true
+9yv8bjidb95u   source.local   4.1kB     26 hours ago   6 hours ago    6         false
+c0zisuvdls6k   source.local   307kB     26 hours ago   6 hours ago    6         false
+RESULT=CONTAINER_REMOVED
