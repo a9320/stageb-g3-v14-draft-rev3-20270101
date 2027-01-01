@@ -1,0 +1,24 @@
+# v14 rev3 gate-logic tests (Windows Python -I; no WSL/Docker/build; blocks extracted from g3_build_v14.sh)
+script_sha256=fde86c93c4a789502cd4f398fd7f8ef8ed42197d5c3b5c0a558a47cac68c7880
+blocks: proxy=7900 snap=4951 resid=3043
+PASS  proxy T1_pass_paired -> PASS | status=PASS pairs=1 reason=1 allowed CONNECT status=200 paired with connection-end events inside build wind
+PASS  proxy T2_identity_changed -> INCOMPLETE | status=INCOMPLETE pairs=1 reason=proxy.log identity changed during build (dev/ino before=10/20 after=10/20) -> ro
+PASS  proxy T3_prefix_mismatch -> INCOMPLETE | status=INCOMPLETE pairs=1 reason=proxy.log prefix mismatch (before sha256 != after prefix sha256) -> log rewritte
+PASS  proxy T4_truncated -> INCOMPLETE | status=INCOMPLETE pairs=1 reason=proxy.log truncated during build (before_bytes=6 after_bytes=5)
+PASS  proxy T5_no_end_event -> ASSOCIATION_UNVERIFIED | status=ASSOCIATION_UNVERIFIED pairs=0 reason=allowed CONNECT status=200 present (1) but none paired with a connection-end eve
+PASS  proxy T6_no_connect_allowed -> NETWORK_NOT_EXERCISED | status=NETWORK_NOT_EXERCISED pairs=0 reason=delta has no CONNECT decision=allowed status=200 (e.g. all network RUN cached)
+PASS  proxy T7_unexpected_target -> FAIL | status=FAIL pairs=1 reason=unexpected targets in delta: ['evil.example.com']
+PASS  proxy T8_end_outside_window -> ASSOCIATION_UNVERIFIED | status=ASSOCIATION_UNVERIFIED pairs=0 reason=allowed CONNECT status=200 present (1) but none paired with a connection-end eve
+PASS  proxy T9_pair_delta_too_large -> ASSOCIATION_UNVERIFIED | status=ASSOCIATION_UNVERIFIED pairs=0 reason=allowed CONNECT status=200 present (1) but none paired with a connection-end eve
+PASS  snap T10 valid fixtures -> all_ok | snapshots_all_ok=True bad=[]
+PASS  snap T11 containers malformed data line -> not ok | unparsed_lines=1
+PASS  snap T12 rc=0 but stderr nonempty -> not ok | stderr_nonempty(23B)
+PASS  snap T13 images malformed row -> not ok | unparsed_lines=1
+PASS  snap T14 df missing section -> not ok | bad_structure(missing=['Build cache usage:'])
+PASS  snap T15 ss malformed row -> not ok | unparsed_lines=1
+PASS  resid R1_zero -> OK | residual=0 reason=None
+PASS  resid R2_one_residual -> OK | residual=1 reason=None
+PASS  resid R3_before_malformed -> UNKNOWN | residual=None reason=containers snapshot invalid (before_ok=False after_ok=True before_bad_lines=1 af
+PASS  resid R4_ids_bad (unparsed line despite ok snapshot) -> UNKNOWN | unparsed container lines (before=1 after=0)
+----
+TESTS_PASS=19 TESTS_FAIL=0 TOTAL=19
