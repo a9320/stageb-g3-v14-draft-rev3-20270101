@@ -1,0 +1,12 @@
+{
+  "ts": "2027-01-01T22:28:34+0800",
+  "pass_count": 8,
+  "fail_count": 4,
+  "fails": [
+    "核验1 预算监控身份或新鲜度无法确认（见 budget-monitor-check.json）",
+    "核验4 G1 隔离缺失或不一致（只读，不重新应用）: rp_filter_all_eth0=20(exp 00);",
+    "keepalive v1.3 PID 4476 身份不符、非唯一实例或剩余不足 10920 s（state=S cmd='g3-r3-keepalive-v13-20270101 21600'(ok=1) st=1121920(exp 1121920) ppid=4454 count=1 remain=10357）→ BLOCKED_ENV（不得自行续期/重启/另起第二个）",
+    "核验4b WSL 发行版状态无法读取（wsl.exe -l -v 不可用）→ BLOCKED_ENV"
+  ],
+  "S06_PRECHECK": "BLOCKED_ENV"
+}
